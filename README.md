@@ -1,32 +1,60 @@
-# React + TypeScript + Vite
+# Collaboratory UI: Button
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A small design-system sample: one component, built the way a production component library works. Design tokens, a typed component API, documentation and accessibility checks, kept in step with a matching Figma component.
 
-Currently, two official plugins are available:
+Built as a practice sample in React, TypeScript, Tailwind CSS and Storybook.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Stack
 
-## React Compiler
+- **React + TypeScript**: typed component API
+- **Tailwind CSS v4**: design tokens defined in `@theme`
+- **Storybook**: living documentation, controls and stories for every state
+- **axe-core** (Storybook accessibility addon): automated accessibility checks
+- **Vitest + Playwright**: stories rendered and tested in a real browser
+- **Vite**: development and build tooling
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Token architecture
 
-## Expanding the Oxlint configuration
+Two tiers, defined in `src/index.css`:
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+| Tier | Purpose | Example |
+|---|---|---|
+| Primitive | Raw values. Never used directly in components. | `--navy-900: #00205C` |
+| Semantic | Named by purpose. Become Tailwind utilities. | `--color-action-primary` → `bg-action-primary` |
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+Components only use semantic tokens. Changing a primitive updates every component that depends on it.
+
+## Button API
+
+| Prop | Values | Default | Figma property |
+|---|---|---|---|
+| `variant` | `primary` · `secondary` · `ghost` | `primary` | Variant |
+| `size` | `sm` · `md` · `lg` | `md` | Size |
+| `loading` | `true` · `false` | `false` | State = Loading |
+| `disabled` | `true` · `false` | `false` | State = Disabled |
+
+Each Figma variant property maps to a prop, never to a new component.
+
+## Accessibility
+
+Target: WCAG 2.2 AA.
+
+- Native `<button>` element, `type="button"` by default
+- Visible focus ring for keyboard users (`focus-visible`)
+- Text contrast checked against the semantic tokens
+- Loading state announced with `aria-busy`; the spinner is hidden from screen readers
+- Hover styles applied only to enabled buttons
+- Every story checked with axe-core in Storybook
+
+## Figma
+
+Matching Figma component and variables: *link coming soon*.
+
+## Run locally
+
+```bash
+npm install
+npm run storybook
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Storybook opens at `http://localhost:6006`.
