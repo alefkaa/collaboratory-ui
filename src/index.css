@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+/* 1. Primitives: raw values, never used directly in components */
+:root {
+  --navy-900: #00205C;
+  --navy-700: #1A3D7C;
+  --blue-500: #0093D5;
+  --blue-700: #0070A8;
+  --blue-50: #E6F3FA;
+  --ink-900: #101723;
+  --ink-600: #4B5565;
+  --gray-300: #A9B4C2;
+  --gray-100: #E8EBEF;
+  --white: #FFFFFF;
+  --canvas: #F8F7F4;
+}
+
+/* 2. Semantic tokens: named by purpose, become Tailwind utilities */
+@theme inline {
+  --color-action-primary: var(--navy-900);
+  --color-action-primary-hover: var(--navy-700);
+  --color-action-secondary-bg: var(--blue-50);
+  --color-on-action: var(--white);
+  --color-text-primary: var(--ink-900);
+  --color-text-secondary: var(--ink-600);
+  --color-text-brand: var(--blue-700);
+  --color-border-strong: var(--gray-300);
+  --color-surface-canvas: var(--canvas);
+  --color-surface-disabled: var(--gray-100);
+  --color-focus-ring: var(--blue-700);
+  --font-sans: "Noto Sans", system-ui, sans-serif;
+}
+
+body {
+  background: var(--color-surface-canvas);
+  color: var(--color-text-primary);
+}
