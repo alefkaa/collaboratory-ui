@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500&display=swap');
 @import "tailwindcss";
 
 /* 1. Primitives: raw values, never used directly in components */
@@ -6,7 +7,9 @@
   --navy-700: #1A3D7C;
   --blue-500: #0093D5;
   --blue-700: #0070A8;
+  --navy-950: #00153D;
   --blue-50: #E6F3FA;
+  --blue-100: #CFE6F4;
   --ink-900: #101723;
   --ink-600: #4B5565;
   --gray-300: #A9B4C2;
@@ -19,7 +22,9 @@
 @theme inline {
   --color-action-primary: var(--navy-900);
   --color-action-primary-hover: var(--navy-700);
+  --color-action-primary-pressed: var(--navy-950);
   --color-action-secondary-bg: var(--blue-50);
+  --color-action-secondary-pressed: var(--blue-100);
   --color-on-action: var(--white);
   --color-text-primary: var(--ink-900);
   --color-text-secondary: var(--ink-600);

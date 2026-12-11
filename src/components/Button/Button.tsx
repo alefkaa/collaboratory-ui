@@ -19,10 +19,12 @@ const base =
   'disabled:cursor-not-allowed disabled:bg-surface-disabled disabled:text-text-secondary disabled:border-transparent'
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-action-primary text-on-action enabled:hover:bg-action-primary-hover',
+  primary:
+    'bg-action-primary text-on-action enabled:hover:bg-action-primary-hover enabled:active:bg-action-primary-pressed',
   secondary:
-    'bg-action-secondary-bg text-action-primary border border-border-strong enabled:hover:border-action-primary',
-  ghost: 'bg-transparent text-action-primary enabled:hover:bg-action-secondary-bg',
+    'bg-action-secondary-bg text-action-primary border border-border-strong enabled:hover:border-action-primary enabled:active:bg-action-secondary-pressed',
+  ghost:
+    'bg-transparent text-action-primary enabled:hover:bg-action-secondary-bg enabled:active:bg-action-secondary-pressed',
 }
 
 const sizes: Record<Size, string> = {
