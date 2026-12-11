@@ -48,7 +48,20 @@ Target: WCAG 2.2 AA.
 
 ## Figma
 
-Matching Figma component and variables: *link coming soon*.
+[Collaboratory UI: Button component](https://www.figma.com/design/75LSAjeDimcoi7dtwqreV7/Collaboratory-UI?node-id=0-1&t=dDJluDqLXuloqDut-1)
+
+- **Variables** mirror the code tokens: `1. Primitives` → `2. Semantic`, each semantic variable showing its CSS custom property in Code syntax.
+- **Dimension variables** follow Tailwind's spacing scale (`space/3` = `px-3` = 12px).
+- **Variants:** Variant × Size × State (Default, Hover, Pressed, Focus, Disabled, Loading).
+- **Text styles:** `Button/Small`, `Button/Medium`, `Button/Large` (Noto Sans Medium).
+
+| Figma state | Code |
+|---|---|
+| Hover | `:hover` |
+| Pressed | `:active` |
+| Focus | `:focus-visible` |
+| Disabled | `disabled` prop |
+| Loading | `loading` prop |
 
 ## Run locally
 
