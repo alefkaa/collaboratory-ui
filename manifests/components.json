@@ -1,0 +1,145 @@
+{
+  "v": 0,
+  "components": {
+    "components-button": {
+      "id": "components-button",
+      "path": "./src/components/Button/Button.stories.tsx",
+      "name": "Button",
+      "jsDocTags": {},
+      "reactDocgen": {
+        "description": "",
+        "methods": [],
+        "displayName": "Button",
+        "definedInFile": "src/components/Button/Button.tsx",
+        "actualName": "Button",
+        "exportName": "Button",
+        "props": {
+          "variant": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "'primary' | 'secondary' | 'ghost'",
+              "elements": [
+                {
+                  "name": "literal",
+                  "value": "'primary'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'secondary'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'ghost'"
+                }
+              ]
+            },
+            "description": "Visual style. Maps to the Figma property \"Variant\".",
+            "defaultValue": {
+              "value": "'primary'",
+              "computed": false
+            }
+          },
+          "size": {
+            "required": false,
+            "tsType": {
+              "name": "union",
+              "raw": "'sm' | 'md' | 'lg'",
+              "elements": [
+                {
+                  "name": "literal",
+                  "value": "'sm'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'md'"
+                },
+                {
+                  "name": "literal",
+                  "value": "'lg'"
+                }
+              ]
+            },
+            "description": "Maps to the Figma property \"Size\".",
+            "defaultValue": {
+              "value": "'md'",
+              "computed": false
+            }
+          },
+          "loading": {
+            "required": false,
+            "tsType": {
+              "name": "boolean"
+            },
+            "description": "Shows a spinner and blocks clicks while an action is running.",
+            "defaultValue": {
+              "value": "false",
+              "computed": false
+            }
+          },
+          "children": {
+            "required": true,
+            "tsType": {
+              "name": "ReactNode"
+            },
+            "description": ""
+          },
+          "type": {
+            "defaultValue": {
+              "value": "'button'",
+              "computed": false
+            },
+            "required": false
+          },
+          "className": {
+            "defaultValue": {
+              "value": "''",
+              "computed": false
+            },
+            "required": false
+          }
+        },
+        "composes": [
+          "ButtonHTMLAttributes"
+        ]
+      },
+      "stories": [
+        {
+          "id": "components-button--primary",
+          "name": "Primary",
+          "snippet": "const Primary = () => <Button variant=\"primary\">Primary</Button>;"
+        },
+        {
+          "id": "components-button--secondary",
+          "name": "Secondary",
+          "snippet": "const Secondary = () => <Button variant=\"secondary\">Secondary</Button>;"
+        },
+        {
+          "id": "components-button--ghost",
+          "name": "Ghost",
+          "snippet": "const Ghost = () => <Button variant=\"ghost\">Ghost</Button>;"
+        },
+        {
+          "id": "components-button--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => <div className=\"flex items-center gap-3\">\n  <Button size=\"sm\">Small</Button>\n  <Button size=\"md\">Medium</Button>\n  <Button size=\"lg\">Large</Button>\n</div>;"
+        },
+        {
+          "id": "components-button--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <Button disabled>Disabled</Button>;"
+        },
+        {
+          "id": "components-button--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => <Button loading>Saving</Button>;"
+        }
+      ],
+      "import": "import { Button } from './Button';"
+    }
+  },
+  "meta": {
+    "docgen": "react-docgen",
+    "durationMs": 56
+  }
+}
