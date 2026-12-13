@@ -4,6 +4,8 @@ A small design-system sample: one component, built the way a production componen
 
 Built as a practice sample in React, TypeScript, Tailwind CSS and Storybook.
 
+**Live Storybook:** [alefkaa.github.io/collaboratory-ui](https://alefkaa.github.io/collaboratory-ui/)
+
 ## Stack
 
 - **React + TypeScript**: typed component API
